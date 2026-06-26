@@ -1,10 +1,10 @@
 {
-    "app-id" : "it.mijorus.whisper",
-    "runtime" : "org.gnome.Platform",
-    "runtime-version" : "49",
-    "sdk" : "org.gnome.Sdk",
-    "command" : "whisper",
-    "finish-args" : [
+    "app-id": "it.mijorus.whisper",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "51",
+    "sdk": "org.gnome.Sdk",
+    "command": "whisper",
+    "finish-args": [
         "--share=ipc",
         "--socket=wayland",
         "--socket=pulseaudio",
@@ -12,26 +12,31 @@
         "--device=all",
         "--filesystem=xdg-run/pipewire-0"
     ],
-    "cleanup" : [
+    "cleanup": [
         "/include",
-        "/lib/pkgconfig",
-        "/man",
-        "/share/doc",
-        "/share/gtk-doc",
-        "/share/man",
-        "/share/pkgconfig",
-        "*.la",
-        "*.a"
+        "/lib/pkgconfig"
     ],
-    "modules" : [
+    "modules": [
         "python3-requirements.json",
         {
-            "name" : "whisper",
-            "buildsystem" : "meson",
-            "sources" : [
+            "name": "dbus_python",
+            "buildsystem": "meson",
+            "sources": [
                 {
-                    "type" : "git",
-                    "url" : "https://github.com/mijorus/whisper",
+                    "type": "archive",
+                    "url": "https://dbus.freedesktop.org/releases/dbus-python/dbus_python-1.5.1.tar.gz",
+                    "sha256": "57423cf87d09b7d084f420b55b737fe654c33339b06df77945620d97795c6ac4"
+                }
+            ]
+        },
+        {
+            "name": "whisper",
+            "buildsystem": "meson",
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://github.com/mijorus/whisper",
+                    "x-comment": "The latest commit from the repository",
                     "commit": "d454feeea973433a8f2dcebf2d4e69286619ab87"
                 }
             ]
